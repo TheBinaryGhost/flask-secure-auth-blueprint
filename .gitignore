@@ -1,0 +1,26 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+Cert/
+*.pem
+*.key
+*.crt
+
+# SQLite databases & instance folder
+*.sqlite
+*.sqlite3
+*.db
+instance/
+
+# Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# OS files
+.DS_Store
+Thumbs.db

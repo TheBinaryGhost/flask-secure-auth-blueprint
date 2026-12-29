@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block container_class %}register-wrapper{% endblock %}
+
+{% block content %}
+<div class="card glassmorphism register-card">
+    <div class="header">
+        <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); background: rgba(255,255,255,0.06); border: 1px solid var(--card-border); border-radius: 999px; padding: 6px 12px; margin-bottom: 12px;">
+            <span style="font-weight: 700; color: var(--primary);">Step 1 of 2</span>
+            <span>Account Details</span>
+        </div>
+        <h2>Create App Account</h2>
+    </div>
+
+    <!-- Dual Column Registration Form Grid -->
+    <form method="POST" action="{{ url_for('register') }}" id="registerForm" class="register-grid">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        
+        <!-- Left Column: Input Fields Layout -->
+        <div class="form-col" style="display: flex; flex-direction: column;">
+            <div class="form-group">
+                <label for="email">Email Address <span id="emailValidIcon" style="float: right; font-weight: bold; font-size: 13px;"></span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="jane@example.com">
+                <p id="emailHintText" class="strength-text" style="display: none; margin-top: 6px;"></p>
+            </div>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required autocomplete="off" placeholder="jane_doe">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Security Password</label>
+                <input type="password" id="password" name="password" required autocomplete="new-password" placeholder="••••••••••••">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password" placeholder="••••••••••••">
+                <p id="matchText" class="strength-text" style="margin-top: 8px; font-weight: 500; min-height: 18px;"></p>
+            </div>
+        </div>
+
+        <!-- Right Column: Verification & Submission Details -->
+        <div class="form-col" style="display: flex; flex-direction: column; justify-content: space-between;">
+            
+            <div class="validation-section" style="background: rgba(0,0,0,0.1); padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                <p id="strengthText" class="strength-text" style="margin-top: 0; margin-bottom: 8px; font-size: 14px; font-weight: 700;">Password Strength</p>
+                <!-- Real-time Password Strength Visualizer UI -->
+                <div class="strength-meter" style="margin-top: 0; margin-bottom: 12px;">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                
+                <ul class="policy-list" id="policyRules" style="margin-top: 0; background: transparent; padding: 0;">
+                    <li id="rule-length">At least 12 characters</li>
+                    <li id="rule-upper">One uppercase letter</li>
+                    <li id="rule-lower">One lowercase letter</li>
+                    <li id="rule-number">One number</li>
+                    <li id="rule-special">One special character</li>
+                </ul>
+            </div>
+
+            <div class="form-group captcha-group" style="margin-bottom: 20px;">
+                <label for="captcha">Bot Verification CAPTCHA</label>
+                <div class="captcha-box" style="margin-bottom: 12px; display: flex; gap: 12px;">
+                    <img src="{{ url_for('captcha_image') }}" alt="Captcha Challenge Image" class="captcha-img" id="captchaImage" style="flex-grow: 1; height: 80px; object-fit: contain; background: #fff; border-radius: 8px;">
+                    <button type="button" id="refreshCaptcha" class="btn-icon" aria-label="Refresh Captcha" title="Get a new image" style="height: 80px; width: 60px; font-size: 24px;">↻</button>
+                </div>
+                <input type="text" id="captcha" name="captcha" required placeholder="Enter characters displayed above" autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitBtn" disabled style="margin-top: auto;">Register Securely</button>
+        </div>
+    </form>
+    
+    <div style="text-align: center; margin-top: 24px;">
+        <a href="{{ url_for('login') }}" style="color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 500;">Already have an account? Sign In</a>
+    </div>
+</div>
+{% endblock %}

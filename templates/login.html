@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card glassmorphism">
+    <div class="header">
+        <h2>Sign In Securely</h2>
+    </div>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+
+        <div class="form-group captcha-group">
+            <label for="captcha">Bot Verification CAPTCHA</label>
+            <div class="captcha-box" style="margin-bottom: 12px; display: flex; gap: 12px;">
+                <img src="{{ url_for('captcha_image', type='login') }}" alt="Login CAPTCHA" class="captcha-img" id="captchaImage" style="flex-grow: 1; height: 80px; object-fit: contain; background: #fff; border-radius: 8px;">
+                <button type="button" id="refreshCaptcha" class="btn-icon" title="Refresh CAPTCHA" style="height: 80px; width: 60px; font-size: 24px;">↻</button>
+            </div>
+            <input type="text" id="captcha" name="captcha" required placeholder="Enter characters above" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn-primary" {% if login_blocked_seconds and login_blocked_seconds > 0 %}disabled{% endif %}>Authenticate</button>
+    </form>
+
+    {% if login_blocked_seconds and login_blocked_seconds > 0 %}
+    <p id="loginBlockMessage" data-remaining="{{ login_blocked_seconds }}" style="margin-top: 12px; text-align: center; color: var(--warning); font-size: 13px;">
+        Login is blocked for <span id="loginBlockSeconds">{{ login_blocked_seconds }}</span> seconds due to repeated failed attempts.
+    </p>
+    {% endif %}
+
+    <div style="text-align: center; margin-top: 12px;">
+        <a href="{{ url_for('forgot_password') }}" style="color: var(--text-muted); text-decoration: none; font-size: 13px;">Forgot password? Reset with 2FA</a>
+    </div>
+    
+    <div style="text-align: center; margin-top: 24px;">
+        <a href="{{ url_for('register') }}" style="color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 500;">Don't have an account? Create one</a>
+    </div>
+</div>
+{% endblock %}
