@@ -4,6 +4,20 @@ A defense-in-depth Python/Flask user registration and authentication blueprint i
 
 ---
 
+## Screenshots & Authentication Flow
+
+| Landing | Registration (Step 1: Policy + CAPTCHA) | Mandatory 2FA Setup (Step 2) |
+| --- | --- | --- |
+| ![Landing](docs/screenshots/01-landing.png) | ![Register](docs/screenshots/02-register.png) | ![2FA Setup](docs/screenshots/03-register-2fa.png) |
+
+| Sign In | 2FA Verification | Authenticated Dashboard |
+| --- | --- | --- |
+| ![Login](docs/screenshots/04-login.png) | ![2FA Verify](docs/screenshots/05-twofa-verify.png) | ![Dashboard](docs/screenshots/06-dashboard.png) |
+
+Full end-to-end authentication, lockout, recovery, and rotation flow: [docs/auth-flow-diagram.png](docs/auth-flow-diagram.png).
+
+---
+
 ## Architecture Overview
 
 Three-layer separation of concerns isolating untrusted client input, security enforcement logic, and parameterized persistence:
