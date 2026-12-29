@@ -1,4 +1,4 @@
--- Clean SQLite schema DDL extracted from database.py (zero populated user data).
+-- Clean SQLite schema DDL for database.py (no seed/user data).
 -- For production workloads, migrate to PostgreSQL with versioned migrations (e.g., Alembic).
 
 CREATE TABLE IF NOT EXISTS users (

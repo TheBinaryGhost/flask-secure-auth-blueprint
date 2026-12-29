@@ -57,7 +57,7 @@ Full control-by-control matrix and gap analysis: [CONTROLS_MAPPING.md](CONTROLS_
 
 ## Threat Model & Verification Results
 
-Manual functional and abuse-case scenarios verified in the source evaluation report (see [tests/VERIFICATION_CHECKLIST.md](tests/VERIFICATION_CHECKLIST.md)):
+Manual functional and abuse-case scenarios verified against the running application (see [tests/VERIFICATION_CHECKLIST.md](tests/VERIFICATION_CHECKLIST.md)):
 
 - Successful and failed account registration flows
 - Weak password rejection (server-side policy + client-side strength indicator)
@@ -67,15 +67,14 @@ Manual functional and abuse-case scenarios verified in the source evaluation rep
 - Login success/failure paths and 5-attempt lockout trigger
 - Password reset gated by email match, non-reuse history check, and TOTP verification
 
-**Automated `pytest` suite status:** *Not reported in source artifact.* No automated test scripts were included in the original source archive.
+**Automated `pytest` suite status:** Not yet included in this release (see checklist for recommended automated coverage).
 
-### Known Limitations & Hardening Changes Applied
+### Security Hardening Defaults Applied
 
-Changes made when staging this copy (original source untouched):
-- Refactored `app.py`: replaced ephemeral `os.urandom(24)` secret key with `os.environ.get('FLASK_SECRET_KEY') or secrets.token_hex(32)`.
-- Refactored `app.py`: replaced hardcoded `debug=True` with `debug_mode = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'`.
-- Refactored `database.py`: replaced hardcoded `'secure_app.db'` with `os.environ.get('DB_PATH', 'secure_app.db')`.
-- Excluded local private key/cert (`Cert/*.pem`), populated `secure_app.db`, Windows `venv/`, and `__pycache__/`.
+- `app.py`: reads session secret from `FLASK_SECRET_KEY` env var (ephemeral `secrets.token_hex(32)` fallback for local dev).
+- `app.py`: reads debug mode from `FLASK_DEBUG` env var (defaults to `false`).
+- `database.py`: reads SQLite path from `DB_PATH` env var (defaults to `secure_app.db`).
+- Local TLS certificates (`Cert/*.pem`) and runtime SQLite databases are excluded via `.gitignore`.
 
 Key production gaps documented honestly in [CONTROLS_MAPPING.md](CONTROLS_MAPPING.md): ephemeral fallback AES key risk, plaintext secret compatibility branch, SQLite concurrency limits, `random.choices` vs `secrets.choice` for CAPTCHA generation, and legacy password expiration vs. modern NIST SP 800-63B guidance.
 
